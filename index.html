@@ -202,16 +202,16 @@ textarea:focus{outline:none;border-color:#6A1B9A}
                     <p style="color:#666;font-size:14px;margin-top:5px">Convince Jordan to invest! Use Future Continuous and business vocabulary (revenue, profit, startup).</p>
                 </div>
                 <div class="scenario-option" onclick="selectScenario(4)">
-                    <strong>🚑 Scenario 4: Calling 911</strong>
-                    <p style="color:#666;font-size:14px;margin-top:5px">Report an emergency to a dispatcher. Give the location, describe the person, and use reported speech (The witness said that...).</p>
+                    <strong>💪 Scenario 4: Giving Advice to a Friend Under Pressure</strong>
+                    <p style="color:#666;font-size:14px;margin-top:5px">Your friend is stressed and overwhelmed. Give advice with modals: SHOULD, OUGHT TO, HAD BETTER (burnout, set boundaries, workload).</p>
                 </div>
                 <div class="scenario-option" onclick="selectScenario(5)">
-                    <strong>💪 Scenario 5: Thriving Under Pressure</strong>
-                    <p style="color:#666;font-size:14px;margin-top:5px">Talk to a coworker about stress. Use Present Perfect Continuous (I have been working...) and modals of advice.</p>
+                    <strong>🚑 Scenario 5: Telling a Friend About Your 911 Call</strong>
+                    <p style="color:#666;font-size:14px;margin-top:5px">Tell a friend about an emergency call you made. Use reported speech: "The dispatcher asked if... She told me to... She said that..."</p>
                 </div>
                 <div class="scenario-option" onclick="selectScenario(6)">
-                    <strong>🎉 Scenario 6: Cultural Events</strong>
-                    <p style="color:#666;font-size:14px;margin-top:5px">Tell a neighbor about a holiday from your culture, compare it with U.S. holidays, and invite them. Use conditionals.</p>
+                    <strong>🎉 Scenario 6: Describing a U.S. Holiday</strong>
+                    <p style="color:#666;font-size:14px;margin-top:5px">Tell a newcomer about a U.S. holiday: the runway (preparation), customs and traditions, and advice. Use time expressions: falls on, the day before, annually.</p>
                 </div>
             </div>
 
@@ -302,42 +302,42 @@ let recognition=null;
 
 const scenarios={
     4:{
-        title:'Calling 911 (practice)',
-        aiRole:'911 Dispatcher',
-        userRole:'Caller',
+        title:'Giving Advice to a Friend Under Pressure',
+        aiRole:'Friend (Sam)',
+        userRole:'Supportive Friend',
         exchanges:[
-            {ai:"911, what is your emergency? (This is practice only. In a real emergency, always call 911.)"},
-            {ai:"Okay, stay calm. What is the exact address or location where this is happening?"},
-            {ai:"Thank you. Is anyone hurt? Can you describe the person and tell me if they are breathing?"},
-            {ai:"Help is on the way. Did anyone see what happened? What did the witness tell you?"},
-            {ai:"Good. While you wait, please stay with the person and do not move them. What are you doing right now?"},
-            {ai:"The paramedics are arriving now. You did a great job staying calm. Thank you for calling."}
+            {ai:"Hey, thanks for calling me back. Honestly, I'm not doing great. I have so many tight deadlines at work and I'm exhausted. Can I tell you about it?"},
+            {ai:"I've been working late every night for three weeks. My workload is so heavy. What do you think I should do?"},
+            {ai:"Maybe you're right. But my boss keeps adding more work. Should I say something to her, or just keep quiet?"},
+            {ai:"I'm also not sleeping well, and I skip lunch most days. I think I'm close to burnout. What would you do in my situation?"},
+            {ai:"How can I set boundaries and still be a good employee? I don't want to lose my job."},
+            {ai:"Okay. So, what is my plan for this week? Can you remind me of the most important things I ought to do?"}
         ]
     },
     5:{
-        title:'Thriving Under Pressure',
-        aiRole:'Coworker (Sam)',
-        userRole:'Overwhelmed Employee',
+        title:'Telling a Friend About Your 911 Call',
+        aiRole:'Friend (Maria)',
+        userRole:'You (you called 911)',
         exchanges:[
-            {ai:"Hey, you look really tired today. Is everything okay? What has been stressing you out lately?"},
-            {ai:"Oh no, that sounds like a lot. How long have you been dealing with this?"},
-            {ai:"I understand. What have you been doing to manage the stress so far?"},
-            {ai:"Have you talked to our manager about it? What do you think you should do?"},
-            {ai:"That is good advice. If you had one extra hour every day, what would you do with it?"},
-            {ai:"I think you have a great plan. What will you be doing differently next week? Let me know if I can help!"}
+            {ai:"Oh my goodness, I heard you had to call 911 yesterday! Are you okay? What happened, and where were you?"},
+            {ai:"That sounds scary! What did the dispatcher ask you when you called?"},
+            {ai:"Wow. And what did the dispatcher tell you to do while you waited?"},
+            {ai:"Did you have to do CPR or check his pulse? What else did the dispatcher say?"},
+            {ai:"When did the paramedics arrive? What did they say to you?"},
+            {ai:"You were so calm! How did you feel afterward? I'm really proud of you."}
         ]
     },
     6:{
-        title:'Cultural Events',
-        aiRole:'Neighbor (Emily)',
-        userRole:'Friend from another culture',
+        title:'Describing a U.S. Holiday',
+        aiRole:'Newcomer Friend (Ana)',
+        userRole:'Friend who knows the holiday',
         exchanges:[
-            {ai:"Hi! I heard you celebrate a special holiday in your culture. Can you tell me about it?"},
-            {ai:"That sounds beautiful! What do people usually eat, wear, or do on that day?"},
-            {ai:"Interesting! How is it different from the holidays you have seen here in the United States?"},
-            {ai:"I would love to learn more. If I came to your celebration, what would I need to know?"},
-            {ai:"How fun! What will you and your family be doing this year to celebrate?"},
-            {ai:"Thank you so much for inviting me! I can't wait. See you there!"}
+            {ai:"Hi! I just moved to the U.S. and everyone keeps talking about the holidays. Which U.S. holiday can you tell me about? When is it?"},
+            {ai:"Does it fall on the same date every year, or does it change?"},
+            {ai:"What's the runway like? How do people prepare in the days or weeks before the holiday?"},
+            {ai:"Interesting! What happens on the day itself? What are the customs and traditions?"},
+            {ai:"What about the day before or the weekend following? Is there anything special then?"},
+            {ai:"This is so helpful! What advice do you have for me to celebrate it for the first time?"}
         ]
     },
     1:{
