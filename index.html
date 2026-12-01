@@ -201,6 +201,18 @@ textarea:focus{outline:none;border-color:#6A1B9A}
                     <strong>🚀 Scenario 3: Business Consultant Jordan</strong>
                     <p style="color:#666;font-size:14px;margin-top:5px">Convince Jordan to invest! Use Future Continuous and business vocabulary (revenue, profit, startup).</p>
                 </div>
+                <div class="scenario-option" onclick="selectScenario(4)">
+                    <strong>🚑 Scenario 4: Calling 911</strong>
+                    <p style="color:#666;font-size:14px;margin-top:5px">Report an emergency to a dispatcher. Give the location, describe the person, and use reported speech (The witness said that...).</p>
+                </div>
+                <div class="scenario-option" onclick="selectScenario(5)">
+                    <strong>💪 Scenario 5: Thriving Under Pressure</strong>
+                    <p style="color:#666;font-size:14px;margin-top:5px">Talk to a coworker about stress. Use Present Perfect Continuous (I have been working...) and modals of advice.</p>
+                </div>
+                <div class="scenario-option" onclick="selectScenario(6)">
+                    <strong>🎉 Scenario 6: Cultural Events</strong>
+                    <p style="color:#666;font-size:14px;margin-top:5px">Tell a neighbor about a holiday from your culture, compare it with U.S. holidays, and invite them. Use conditionals.</p>
+                </div>
             </div>
 
             <div id="rolePlayArea" style="display:none">
@@ -289,6 +301,45 @@ let isRecording=false;
 let recognition=null;
 
 const scenarios={
+    4:{
+        title:'Calling 911 (practice)',
+        aiRole:'911 Dispatcher',
+        userRole:'Caller',
+        exchanges:[
+            {ai:"911, what is your emergency? (This is practice only. In a real emergency, always call 911.)"},
+            {ai:"Okay, stay calm. What is the exact address or location where this is happening?"},
+            {ai:"Thank you. Is anyone hurt? Can you describe the person and tell me if they are breathing?"},
+            {ai:"Help is on the way. Did anyone see what happened? What did the witness tell you?"},
+            {ai:"Good. While you wait, please stay with the person and do not move them. What are you doing right now?"},
+            {ai:"The paramedics are arriving now. You did a great job staying calm. Thank you for calling."}
+        ]
+    },
+    5:{
+        title:'Thriving Under Pressure',
+        aiRole:'Coworker (Sam)',
+        userRole:'Overwhelmed Employee',
+        exchanges:[
+            {ai:"Hey, you look really tired today. Is everything okay? What has been stressing you out lately?"},
+            {ai:"Oh no, that sounds like a lot. How long have you been dealing with this?"},
+            {ai:"I understand. What have you been doing to manage the stress so far?"},
+            {ai:"Have you talked to our manager about it? What do you think you should do?"},
+            {ai:"That is good advice. If you had one extra hour every day, what would you do with it?"},
+            {ai:"I think you have a great plan. What will you be doing differently next week? Let me know if I can help!"}
+        ]
+    },
+    6:{
+        title:'Cultural Events',
+        aiRole:'Neighbor (Emily)',
+        userRole:'Friend from another culture',
+        exchanges:[
+            {ai:"Hi! I heard you celebrate a special holiday in your culture. Can you tell me about it?"},
+            {ai:"That sounds beautiful! What do people usually eat, wear, or do on that day?"},
+            {ai:"Interesting! How is it different from the holidays you have seen here in the United States?"},
+            {ai:"I would love to learn more. If I came to your celebration, what would I need to know?"},
+            {ai:"How fun! What will you and your family be doing this year to celebrate?"},
+            {ai:"Thank you so much for inviting me! I can't wait. See you there!"}
+        ]
+    },
     1:{
         title:'Customer Service Call',
         aiRole:'Customer Service Rep',
