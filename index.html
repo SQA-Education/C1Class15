@@ -202,16 +202,16 @@ textarea:focus{outline:none;border-color:#6A1B9A}
                     <p style="color:#666;font-size:14px;margin-top:5px">Convince Jordan to invest! Use Future Continuous and business vocabulary (revenue, profit, startup).</p>
                 </div>
                 <div class="scenario-option" onclick="selectScenario(4)">
-                    <strong>💪 Scenario 4: Giving Advice to a Friend Under Pressure</strong>
-                    <p style="color:#666;font-size:14px;margin-top:5px">Your friend is stressed and overwhelmed. Give advice with modals: SHOULD, OUGHT TO, HAD BETTER (burnout, set boundaries, workload).</p>
+                    <strong>💪 Option 1: Giving Advice to a Friend Under Pressure</strong>
+                    <p style="color:#666;font-size:14px;margin-top:5px">Your friend is stressed at work. Use present perfect continuous (I have been working...) and modals of advice: SHOULD, OUGHT TO, HAD BETTER. Use time management and stress vocabulary.</p>
                 </div>
                 <div class="scenario-option" onclick="selectScenario(5)">
-                    <strong>🚑 Scenario 5: Telling a Friend About Your 911 Call</strong>
-                    <p style="color:#666;font-size:14px;margin-top:5px">Tell a friend about an emergency call you made. Use reported speech: "The dispatcher asked if... She told me to... She said that..."</p>
+                    <strong>🚑 Option 2: Talking About Your 911 Call</strong>
+                    <p style="color:#666;font-size:14px;margin-top:5px">Tell what happened when you called 911. Use reported speech: change tenses, time expressions and pronouns, and use precise reporting verbs (asked, told, instructed). Use medical emergency vocabulary.</p>
                 </div>
                 <div class="scenario-option" onclick="selectScenario(6)">
-                    <strong>🎉 Scenario 6: Describing a U.S. Holiday</strong>
-                    <p style="color:#666;font-size:14px;margin-top:5px">Tell a newcomer about a U.S. holiday: the runway (preparation), customs and traditions, and advice. Use time expressions: falls on, the day before, annually.</p>
+                    <strong>🎉 Option 3: Making Plans for a Major U.S. Holiday</strong>
+                    <p style="color:#666;font-size:14px;margin-top:5px">Make plans with a friend: the runway (what happens before), traditions and customs, the official status, and cultural advice. Use advanced time expressions: fixed dates, movable dates, relative time, frequency.</p>
                 </div>
             </div>
 
@@ -307,7 +307,7 @@ const scenarios={
         userRole:'Supportive Friend',
         exchanges:[
             {ai:"Hey, thanks for calling me back. Honestly, I'm not doing great. I have so many tight deadlines at work and I'm exhausted. Can I tell you about it?"},
-            {ai:"I've been working late every night for three weeks. My workload is so heavy. What do you think I should do?"},
+            {ai:"I've been working late every night for three weeks, and I've been skipping meals. What have you been doing when you feel this stressed? What do you think I should do?"},
             {ai:"Maybe you're right. But my boss keeps adding more work. Should I say something to her, or just keep quiet?"},
             {ai:"I'm also not sleeping well, and I skip lunch most days. I think I'm close to burnout. What would you do in my situation?"},
             {ai:"How can I set boundaries and still be a good employee? I don't want to lose my job."},
@@ -319,25 +319,25 @@ const scenarios={
         aiRole:'Friend (Maria)',
         userRole:'You (you called 911)',
         exchanges:[
-            {ai:"Oh my goodness, I heard you had to call 911 yesterday! Are you okay? What happened, and where were you?"},
+            {ai:"Oh my goodness, I heard you and your friend had to call 911 yesterday! Are you okay? What happened, and where were you?"},
             {ai:"That sounds scary! What did the dispatcher ask you when you called?"},
             {ai:"Wow. And what did the dispatcher tell you to do while you waited?"},
-            {ai:"Did you have to do CPR or check his pulse? What else did the dispatcher say?"},
+            {ai:"Did the dispatcher give you any instructions, like checking his pulse or doing CPR? What exactly did she tell you?"},
             {ai:"When did the paramedics arrive? What did they say to you?"},
             {ai:"You were so calm! How did you feel afterward? I'm really proud of you."}
         ]
     },
     6:{
-        title:'Describing a U.S. Holiday',
-        aiRole:'Newcomer Friend (Ana)',
-        userRole:'Friend who knows the holiday',
+        title:'Making Plans for a Major U.S. Holiday',
+        aiRole:'Friend (Ana)',
+        userRole:'Friend making holiday plans',
         exchanges:[
-            {ai:"Hi! I just moved to the U.S. and everyone keeps talking about the holidays. Which U.S. holiday can you tell me about? When is it?"},
-            {ai:"Does it fall on the same date every year, or does it change?"},
-            {ai:"What's the runway like? How do people prepare in the days or weeks before the holiday?"},
-            {ai:"Interesting! What happens on the day itself? What are the customs and traditions?"},
-            {ai:"What about the day before or the weekend following? Is there anything special then?"},
-            {ai:"This is so helpful! What advice do you have for me to celebrate it for the first time?"}
+            {ai:"Hey! The holidays are coming. Which major U.S. holiday should we celebrate together this year? When is it?"},
+            {ai:"Is it an official federal holiday? Do people get the day off work or school?"},
+            {ai:"Great idea! What happens before the holiday? What do we need to do during the runway to get ready?"},
+            {ai:"What traditions and customs should we plan to do on the day itself?"},
+            {ai:"My family has never celebrated it before. Do you have any cultural advice for us? What should we do, and what should we avoid?"},
+            {ai:"Perfect, I'm so excited! So what is our plan, and what will we be doing the day before and the day after?"}
         ]
     },
     1:{
