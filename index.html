@@ -630,6 +630,11 @@ function addMessage(sender,text){
 }
 
 function speakText(text,callback){
+    // Safety net (2026-12-20): some phones/in-app browsers never fire utterance.onend,
+    // which left the mic + Send locked. Run the callback once: on end, on error, or after a timeout.
+    var __done=false, __cb=callback;
+    callback=function(){ if(__done)return; __done=true; clearTimeout(__fb); if(__cb)__cb(); };
+    var __fb=setTimeout(callback, Math.min(20000, 2500 + (text||'').length*90));
     if('speechSynthesis' in window){
         window.speechSynthesis.cancel();
         const utterance=new SpeechSynthesisUtterance(text);
