@@ -831,6 +831,7 @@ function endConversation(){
     // Score based on exchanges completed (scales to 20 max)
     const maxExchanges = scenarios[selectedScenario].exchanges.length - 1;
     scores.s = Math.min(20, Math.round((currentExchange / maxExchanges) * 20));
+    try{ __sqaScoreRolePlay(maxExchanges); }catch(e){}
     
     const scenario=scenarios[selectedScenario];
     let completionMsg = '';
@@ -979,7 +980,7 @@ if('speechSynthesis' in window){
     var cl=g('className')||g('studentClass')||g('classSelect')||'';
     if(!nm&&!(q.get('sid')||q.get('email')))return null;
     var wr=g('writingAnswer')||g('writing')||g('writingText')||g('wText')||g('wtext')||g('writeText')||(typeof writingText!=='undefined'?writingText:'')||'';
-    return {sid:(q.get('sid')||''),email:(q.get('email')||''),name:nm,className:cl,level:LV,session:SS,writingText:wr,speakingTranscript:(function(){try{var t=(typeof spokenText!=='undefined'&&spokenText)?(''+spokenText):'';t=(t||'').trim();if(t.length<2&&window.__typedSpeech)t=(''+window.__typedSpeech).trim();if(t.length<2){var b=document.getElementById('transcriptBox')||document.getElementById('transcript');if(b){var bt=((b.value||b.textContent)||'').replace(/^transcript:\s*/i,'').trim();if(bt.length>t.length)t=bt;}}return t;}catch(e){return '';}})(),scores:realScores()};
+    return {sid:(q.get('sid')||''),email:(q.get('email')||''),name:nm,className:cl,level:LV,session:SS,writingText:wr,speakingTranscript:(function(){try{var t=(typeof spokenText!=='undefined'&&spokenText)?(''+spokenText):'';try{if(typeof transcript!=='undefined'&&transcript&&transcript.length){var rp=transcript.join('\n');if(rp.length>t.length)t=rp;}}catch(e){}t=(t||'').trim();if(t.length<2&&window.__typedSpeech)t=(''+window.__typedSpeech).trim();if(t.length<2){var b=document.getElementById('transcriptBox')||document.getElementById('transcript');if(b){var bt=((b.value||b.textContent)||'').replace(/^transcript:\s*/i,'').trim();if(bt.length>t.length)t=bt;}}return t;}catch(e){return '';}})(),scores:realScores()};
   }
   function portalSave(){
     var body=payload(); if(!body)return Promise.resolve("skip");
@@ -1261,5 +1262,27 @@ document.addEventListener('input',function(e){var x=e.target;if(x&&x.id==='sqaTy
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#sBtn');if(!b)return;var ts=document.getElementById('sqaTypeSpeak');if(ts&&(ts.value||'').trim().length>1)feed(ts.value);},true);
 })();</script>
 
+<script>
+/* Role-play speaking score (2026-12-22, Patricia): score what the student SAID (AI), not just finishing.
+   Teachers also get the full role-play transcript in the portal. Falls back to a teacher-review score. */
+function __sqaScoreRolePlay(maxEx){
+  var sc=scenarios[selectedScenario], role=sc.userRole+': ';
+  var lines=transcript.filter(function(l){return l.indexOf(role)===0;}).map(function(l){return l.slice(role.length).trim();});
+  var said=lines.join(' ').trim(), words=said.split(/\s+/).filter(Boolean).length;
+  var btn=document.getElementById('sBtn'), fb=document.getElementById('sFeedback');
+  function show(score,reason){ scores.s=score; try{window.scores.s=score;}catch(e){}
+    var el=fb&&fb.querySelector('strong'); if(el)el.textContent='Score: '+score+'/20';
+    if(fb&&reason){var p=document.createElement('p');p.style.color='#555';p.textContent=reason;fb.appendChild(p);}
+    if(btn){btn.disabled=false;btn.removeAttribute('disabled');} }
+  if(words<8){ show(Math.min(scores.s,5),'Your answers were very short. Next time, answer in full sentences.'); return; }
+  if(btn){btn.disabled=true;} var el=fb&&fb.querySelector('strong'); if(el)el.textContent='⏳ Scoring what you said…';
+  var done=false; var t=setTimeout(function(){ if(!done){done=true;show(10,'Saved — your teacher will review your speaking.');} },15000);
+  fetch('https://ponilnhyehnzycspksah.supabase.co/functions/v1/transcribe-drive',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({scoreSpeaking:true,transcript:said,task:'Role play: '+sc.title+' (you are the '+sc.userRole+'; '+lines.length+' of '+maxEx+' turns answered)',level:'C1'})})
+   .then(function(r){return r.json();})
+   .then(function(d){ if(done)return; done=true; clearTimeout(t); if(d&&typeof d.score==='number') show(Math.max(0,Math.min(20,Math.round(d.score))),d.reason||''); else show(10,'Saved — your teacher will review your speaking.'); })
+   .catch(function(){ if(done)return; done=true; clearTimeout(t); show(10,'Saved — your teacher will review your speaking.'); });
+}
+</script>
 </body>
 </html>
